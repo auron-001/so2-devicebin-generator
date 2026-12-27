@@ -1,0 +1,3 @@
+# bash-скрипты для WSL — всегда LF (иначе bash ругается на \r)
+*.sh text eol=lf
+wsl_harness/* text eol=lf

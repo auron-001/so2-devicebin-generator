@@ -1,0 +1,33 @@
+# --- НЕ коммитить: проприетарные файлы игры ---
+libunity.so
+*.apk
+*.obb
+sysroot/
+global-metadata.dat
+
+# --- НЕ коммитить: аккаунты / куки / токены / результаты ---
+accounts*.txt
+accounts_cookies/
+vkprofile_*/
+device_bins/
+device_bins_gen/
+device_bins_fresh/
+*_tickets.txt
+results.*
+*.json.csv
+*.json.json
+live_*.json
+gen_profile*.txt
+vk_cookies*.json
+
+# --- build-артефакты ---
+loader_b
+*.o
+*.obj
+__pycache__/
+*.pyc
+
+# --- qemu/ndk (тяжёлое, ставится по SETUP) ---
+qemu-*/
+ndk*/
+*.tar.*
