@@ -6,21 +6,6 @@ device profile.
 
 Server-confirmed: the generated env is accepted (login succeeds, ticket is issued).
 
----
-
-## ⚠️ DO NOT COMMIT TO GITHUB (see `.gitignore`)
-
-- **Proprietary game files:** `libunity.so`, `base.apk`, `*.obb`, `sysroot/`, `global-metadata.dat`
-  — these are Axlebolt binaries, not yours. Everyone builds the environment from their own emulator (see SETUP).
-- **Accounts & secrets:** `accounts*.txt`, `accounts_cookies/`, `vkprofile_*/`, `*_tickets.txt`,
-  `results.*`, `vk_cookies*.json`, `live_*.json` — these are logins/cookies/tokens. **A leak = other people's accounts.**
-- **Judgement calls:**
-  - `wsl_harness/cert_der.h` — DER of the game's APK signing cert (public, but the game's). Needed to build.
-  - `template/bin_new1.json` — contains a REAL captured `environment_b64` of one device.
-    If you don't want to expose it, replace it with a stripped/your own template or keep it local.
-
----
-
 ## How it works (architecture)
 
 ```
@@ -200,16 +185,6 @@ bash /root/run_warden.sh      # should print [getA] ... and create /root/cap/get
 python gen_bins.py 10            # 10 bins -> device_bins_gen/bin1..10.json
 ```
 Each bin: its own device_id + a random profile. ~4-10s per bin.
-
-Test one bin in a real login (from the auto-get dir):
-```
-python vk_batch.py <acc>.txt --warden --device device_bins_gen/bin1.json
-```
-Or generate on the fly per account:
-```
-python vk_batch.py accounts.txt --generate --warden
-```
-
 ---
 
 ## What's proven and where the ceilings are
